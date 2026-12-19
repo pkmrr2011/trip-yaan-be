@@ -1,0 +1,11 @@
+CREATE INDEX IF NOT EXISTS idx_media_assets_tags ON media_assets USING GIN (tags);
+CREATE INDEX IF NOT EXISTS idx_banners_lookup ON banners (placement, market, is_active, sort_order);
+CREATE INDEX IF NOT EXISTS idx_packages_filter ON packages (status, market, location_id);
+CREATE INDEX IF NOT EXISTS idx_packages_categories ON packages USING GIN (category_ids);
+CREATE INDEX IF NOT EXISTS idx_bundles_lookup ON bundles (status, homepage_placement, show_in_offers);
+CREATE INDEX IF NOT EXISTS idx_leads_queue ON leads (status, assigned_to, next_follow_up_at);
+CREATE INDEX IF NOT EXISTS idx_leads_contact ON leads (phone, email);
+CREATE INDEX IF NOT EXISTS idx_custom_packages_lead ON custom_packages (lead_id, status);
+CREATE INDEX IF NOT EXISTS idx_bookings_status ON bookings (booking_status, payment_status, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_bookings_lead ON bookings (lead_id);
+CREATE INDEX IF NOT EXISTS idx_follow_ups_queue ON follow_ups (assigned_to, status, scheduled_at);
